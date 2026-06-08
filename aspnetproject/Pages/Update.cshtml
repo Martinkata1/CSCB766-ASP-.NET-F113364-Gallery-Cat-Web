@@ -1,0 +1,95 @@
+@page
+@model GalleryApp.Pages.UpdateModel
+@{
+    ViewData["Title"] = "Update Cat";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <h1 class="mb-4">Update Cat Photo</h1>
+
+            <form method="get" class="row g-3 mb-4">
+                <div class="col-md-8">
+                    <label for="id" class="form-label">Choose a cat to update</label>
+                    <select class="form-select" id="id" name="id" onchange="this.form.submit()">
+                        <option value="">  Choose a cat  </option>
+                        @foreach (var image in Model.Images)
+                        {
+                            <option value="@image.Id" selected="@(Model.SelectedImage?.Id == image.Id ? "selected" : null)">@image.Name (@image.Category)</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <a asp-page="/Gallery" class="btn btn-secondary me-2">Back to Gallery</a>
+                </div>
+            </form>
+
+            @if (Model.SelectedImage != null)
+            {
+                <form method="post" class="needs-validation">
+                    <input type="hidden" name="catId" value="@Model.SelectedImage.Id" />
+
+                    <div class="mb-3">
+                        <label for="catName" class="form-label">Cat Name</label>
+                        <input type="text" class="form-control" id="catName" name="catName" value="@Model.SelectedImage.Name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3" required>@Model.SelectedImage.Description</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="category" class="form-label">Category</label>
+                        <input type="text" class="form-control" id="category" name="category" value="@Model.SelectedImage.Category" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="imageUrl" class="form-label">Image URL</label>
+                        <input type="url" class="form-control" id="imageUrl" name="imageUrl" value="@Model.SelectedImage.Url" required>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/Gallery" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-warning">Update Cat</button>
+                    </div>
+                </form>
+            }
+            else
+            {
+                <div class="alert alert-info">Select a cat above to edit its details.</div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.Message))
+            {
+                <div class="alert alert-success mt-3" role="alert">
+                    @Model.Message
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-label {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #ff69b4;
+        box-shadow: 0 0 0 0.2rem rgba(255, 105, 180, 0.25);
+    }
+
+    .btn-warning {
+        background-color: #ffb847;
+        border-color: #ffb847;
+        color: #333;
+    }
+
+    .btn-warning:hover {
+        background-color: #ffa500;
+        border-color: #ffa500;
+    }
+</style>
