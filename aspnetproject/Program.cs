@@ -26,3 +26,10 @@ app.MapRazorPages()
    .WithStaticAssets();
 
 app.Run();
+/*
+in Package Manager Console copy paste these things every time you shut down and start again
+powershellNuGet\Install-Package Microsoft.EntityFrameworkCore.SqlServer -Version 10.0.9
+powershellNuGet\Install-Package Microsoft.EntityFrameworkCore.Tools -Version 10.0.9
+powershellNuGet\Install-Package Microsoft.EntityFrameworkCore.Design -Version 10.0.9
+powershellNuGet\Install-Package Microsoft.AspNetCore.Identity.EntityFrameworkCore -Version 10.0.9
+*/
