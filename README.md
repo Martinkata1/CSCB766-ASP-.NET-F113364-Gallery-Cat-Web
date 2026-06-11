@@ -1,94 +1,105 @@
-# Gallery App - ASP.NET Core C# Project
+# Gallery Cat Web — ASP.NET Core Project
 
-A simple cat gallery web application built with ASP.NET Core and C#.
+A cat gallery web application built with ASP.NET Core, Razor Pages, Entity Framework Core and ASP.NET Core Identity.
 
 ## Features
 
-- Responsive gallery layout using CSS Grid
-- Card-based design with hover effects
-- Sample cat gallery data
-- Built with Razor Pages
+- Responsive gallery layout with card-based design and hover effects
+- Search functionality — search by name, description or category
+- User registration and login system (ASP.NET Core Identity)
+- Add, edit and delete cats (logged-in users only)
+- MS SQL LocalDB database with Entity Framework Core
 - Mobile-friendly interface
 
 ## Project Structure
 
 ```
+├── Data/
+│   └── AppDbContext.cs             # EF Core database context
+├── Models/
+│   ├── GalleryImage.cs             # Gallery image model
+│   └── ApplicationUser.cs          # Identity user model
 ├── Pages/
-│   ├── Gallery.cshtml          # Gallery page view
-│   ├── Gallery.cshtml.cs       # Gallery page model with sample data
-│   ├── Index.cshtml            # Home page
-│   ├── Index.cshtml.cs         # Home page model
-│   └── ...
-├── wwwroot/                    # Static files (CSS, JS, images)
-├── GalleryApp.csproj           # Project file
-├── Program.cs                  # Application startup configuration
-└── appsettings.json            # Application settings
+│   ├── Gallery.cshtml              # Gallery page with search
+│   ├── Gallery.cshtml.cs           # Gallery page model
+│   ├── Add.cshtml                  # Add new cat (requires login)
+│   ├── Update.cshtml               # Edit cat (requires login)
+│   ├── Delete.cshtml               # Delete cat (requires login)
+│   ├── Login.cshtml                # Login page
+│   ├── Register.cshtml             # Registration page
+│   ├── Logout.cshtml               # Logout handler
+│   ├── Index.cshtml                # Home page
+│   └── Shared/
+│       └── _Layout.cshtml          # Shared layout with navigation
+├── Services/
+│   └── GalleryService.cs           # Database service layer
+├── database/
+│   └── init.sql                    # SQL script to initialize the database
+├── Program.cs                      # Application startup and configuration
+└── appsettings.json                # Application settings and connection string
 ```
 
 ## Getting Started
 
 ### Prerequisites
 
-- .NET 8.0 or higher
-- Visual Studio Code or Visual Studio
+- .NET 10.0 or higher
+- Visual Studio 2022 (recommended) or Visual Studio Code
+- MS SQL Server Express / LocalDB (included with Visual Studio)
+
+### NuGet Packages
+
+Open **Package Manager Console** in Visual Studio and install:
+
+```powershell
+NuGet\Install-Package Microsoft.EntityFrameworkCore.SqlServer -Version 10.0.9
+NuGet\Install-Package Microsoft.EntityFrameworkCore.Tools -Version 10.0.9
+NuGet\Install-Package Microsoft.EntityFrameworkCore.Design -Version 10.0.9
+NuGet\Install-Package Microsoft.AspNetCore.Identity.EntityFrameworkCore -Version 10.0.9
+```
+
+### Database Setup
+
+1. Open **SQL Server Object Explorer** in Visual Studio
+2. Connect to `(localdb)\MSSQLLocalDB`
+3. Right-click on the server → **New Query**
+4. Open and execute `database/init.sql`
+
+Or run migrations directly:
+
+```powershell
+Update-Database
+```
 
 ### Running the Application
 
-1. Restore dependencies:
-   ```bash
-   dotnet restore
-   ```
+1. Open `aspnetproject/GalleryApp.csproj` in Visual Studio
+2. Press **F5** to build and run
+3. Navigate to `https://localhost:7218` or `http://localhost:5042`
 
-2. Build the project:
-   ```bash
-   dotnet build
-   ```
+## Usage
 
-3. Run the application:
-   ```bash
-   dotnet run
-   ```
-
-4. Open your browser and navigate to:
-   ```
-   http://localhost:5042
-   ```
-   Or just click on terminal first link you see, starting http://localhost.. and just click with ctrl + mouse left button
-
-5. Navigate to `/Gallery` to view the cat gallery
-
-## Accessing the Gallery
-
-Once the application is running, visit:
-- Home page: `http://localhost:5042`
-- Gallery: `http://localhost:5042/gallery`
-
-## Customization
-
-### Add More Images
-
-Edit `Pages/Gallery.cshtml.cs` and add more `GalleryImage` objects to the `Images` list:
-
-```csharp
-new GalleryImage 
-{ 
-    Name = "Your Cat Name", 
-    Description = "Description here",
-    Category = "Category",
-    Url = "Image URL here"
-}
-```
-
-### Styling
-
-Modify the CSS in `Pages/Gallery.cshtml` to customize the gallery appearance.
+| Page | URL | Access |
+|------|-----|--------|
+| Home | `/` | Everyone |
+| Gallery | `/Gallery` | Everyone |
+| Search | `/Gallery?SearchQuery=white` | Everyone |
+| Add Cat | `/Add` | Logged-in users only |
+| Edit Cat | `/Update?id=1` | Logged-in users only |
+| Delete Cat | `/Delete?catId=1` | Logged-in users only |
+| Register | `/Register` | Everyone |
+| Login | `/Login` | Everyone |
 
 ## Technologies Used
 
-- **Framework**: ASP.NET Core 8.0
-- **Language**: C#
-- **UI**: Razor Pages with HTML/CSS
-- **Styling**: Bootstrap (default)
+| Technology | Version | Purpose |
+|-----------|---------|---------|
+| ASP.NET Core | 10.0 | Web framework |
+| Razor Pages | 10.0 | UI layer |
+| Entity Framework Core | 10.0.9 | Database ORM |
+| ASP.NET Core Identity | 10.0.9 | Authentication |
+| MS SQL LocalDB | - | Database |
+| Bootstrap | 5 | CSS framework |
 
 ## License
 
