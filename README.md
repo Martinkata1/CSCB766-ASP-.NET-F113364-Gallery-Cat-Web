@@ -5,7 +5,7 @@ A cat gallery web application built with ASP.NET Core, Razor Pages, Entity Frame
 ## Features
 
 - Responsive gallery layout with card-based design and hover effects
-- Search functionality — search by name, description or category
+- Search functionality - search by name, description or category
 - User registration and login system (ASP.NET Core Identity)
 - Add, edit and delete cats (logged-in users only)
 - MS SQL LocalDB database with Entity Framework Core
@@ -14,29 +14,44 @@ A cat gallery web application built with ASP.NET Core, Razor Pages, Entity Frame
 ## Project Structure
 
 ```
-├── Data/
-│   └── AppDbContext.cs             # EF Core database context
-├── Models/
-│   ├── GalleryImage.cs             # Gallery image model
-│   └── ApplicationUser.cs          # Identity user model
-├── Pages/
-│   ├── Gallery.cshtml              # Gallery page with search
-│   ├── Gallery.cshtml.cs           # Gallery page model
-│   ├── Add.cshtml                  # Add new cat (requires login)
-│   ├── Update.cshtml               # Edit cat (requires login)
-│   ├── Delete.cshtml               # Delete cat (requires login)
-│   ├── Login.cshtml                # Login page
-│   ├── Register.cshtml             # Registration page
-│   ├── Logout.cshtml               # Logout handler
-│   ├── Index.cshtml                # Home page
-│   └── Shared/
-│       └── _Layout.cshtml          # Shared layout with navigation
-├── Services/
-│   └── GalleryService.cs           # Database service layer
-├── database/
-│   └── init.sql                    # SQL script to initialize the database
-├── Program.cs                      # Application startup and configuration
-└── appsettings.json                # Application settings and connection string
+GalleryApp/
+    Properties/
+        launchSettings.json
+    wwwroot/
+    Data/
+        AppDbContext.cs
+        Database/
+    Migrations/
+        20260611060417_InitialCreate.cs
+        20260611060637_SeedData.cs
+        20260611062434_AddIdentity.cs
+        AppDbContextModelSnapshot.cs
+    Models/
+        ApplicationUser.cs
+        GalleryImage.cs
+    Pages/
+        Shared/
+        _ViewImports.cshtml
+        _ViewStart.cshtml
+        Add.cshtml
+        Add.cshtml.cs
+        Delete.cshtml
+        Delete.cshtml.cs
+        Error.cshtml
+        Gallery.cshtml
+        Gallery.cshtml.cs
+        Index.cshtml
+        Login.cshtml
+        Logout.cshtml
+        Privacy.cshtml
+        Register.cshtml
+        Register.cshtml.cs
+        Update.cshtml
+        Update.cshtml.cs
+    Services/
+        GalleryService.cs
+    appsettings.json
+    Program.cs
 ```
 
 ## Getting Started
