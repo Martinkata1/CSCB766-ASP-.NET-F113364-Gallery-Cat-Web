@@ -13,6 +13,8 @@ namespace GalleryApp.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+
             modelBuilder.Entity<GalleryImage>().HasData(
                 new GalleryImage { Id = 1, Name = "Fluffy", Description = "A beautiful white cat", Category = "White Cats", Url = "https://hips.hearstapps.com/hmg-prod/images/white-cat-breeds-kitten-in-grass-67bf648a54a3b.jpg?crop=1.00xw:0.752xh;0,0.147xh&resize=1800:*" },
                 new GalleryImage { Id = 2, Name = "Shadow", Description = "Small tiger cat with striking stripes", Category = "Tiger Cats", Url = "https://www.purina.co.uk/sites/default/files/styles/ttt_image_original/public/2020-11/Top-5-Cats-That-Look-Like-Tigers-Leopards-and-OtherHERO.webp?itok=R9FTW07N" },

@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GalleryApp.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260611021624_SeedData")]
+    [Migration("20260611060637_SeedData")]
     partial class SeedData
     {
         /// <inheritdoc />

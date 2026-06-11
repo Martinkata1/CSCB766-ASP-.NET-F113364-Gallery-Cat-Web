@@ -1,10 +1,12 @@
 using GalleryApp.Models;
 using GalleryApp.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace GalleryApp.Pages;
 
+[Authorize]
 public class UpdateModel : PageModel
 {
     private readonly GalleryService _galleryService;

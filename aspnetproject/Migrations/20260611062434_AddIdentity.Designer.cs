@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GalleryApp.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260611024724_AddIdentity")]
+    [Migration("20260611062434_AddIdentity")]
     partial class AddIdentity
     {
         /// <inheritdoc />

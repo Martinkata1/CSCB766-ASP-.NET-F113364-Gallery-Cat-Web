@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GalleryApp.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260611015953_InitialCreate")]
+    [Migration("20260611060417_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
